@@ -19,8 +19,10 @@ The result uses the same ``Itinerary/legs`` property for a dedicated one-way sea
 
 ## Topics
 
-### Showing connections
+### Showing travel times
 
+- <doc:TravelTime>
+- <doc:LocalDates>
 - <doc:ConnectionRow>
 - ``FlightLeg``
 - ``FlightSegment``

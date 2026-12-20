@@ -4,9 +4,11 @@ Show flight times, airport changes and trip prices in a [flight search app](http
 
 A flight leaving Tokyo at 00:15 on November 15 can land in Honolulu at 12:35 on **November 14**. That is a 440-minute flight with an arrival date badge of −1. The package keeps those two facts separate.
 
+How often would local clock subtraction get it wrong? [Try a route](https://gusgordon.github.io/ignav-itineraries/) in the study of 623,037 U.S. flight schedules or [reproduce the counts](analysis/).
+
 ## Add the package
 
-In Xcode, choose **File → Add Package Dependencies** and paste `https://github.com/gusgordon/ignav-itineraries.git`. Select the **IgnavItineraries** library. For a Swift 6 package manifest, add `.package(url: "https://github.com/gusgordon/ignav-itineraries.git", from: "0.1.0")` and the target dependency `.product(name: "IgnavItineraries", package: "ignav-itineraries")`.
+In Xcode, choose **File → Add Package Dependencies** and paste `https://github.com/gusgordon/ignav-itineraries.git`. Select the **IgnavItineraries** library. For a Swift 6 package manifest, add `.package(url: "https://github.com/gusgordon/ignav-itineraries.git", from: "0.2.0")` and the target dependency `.product(name: "IgnavItineraries", package: "ignav-itineraries")`.
 
 ## Try a connection offline
 
@@ -32,11 +34,12 @@ The result is `["LHR → LGW · 285 min"]`. The window includes the ground trans
 | --- | --- | --- |
 | Flight time | `segment.departureTimeLocal` | Preserve the time at the airport even if the phone is in another zone. |
 | Arrival date badge | `segment.arrivalDayOffset` | Show nonzero signed days. Keep the full local dates available. |
+| Total travel time | `trip.travelMinutes` | Includes transfers within a leg and excludes stays. Keep unknown totals out of the fastest-trip label. |
 | Layover | `leg.connections` | An unknown UTC timestamp means an unknown interval. |
 | Price | `trip.price.displayAmount` | Show the currency and status. A positive unverified amount is an estimate for the entire party. |
 | Select | `trip.ignavID` | Skip ID-based booking lookup if the ID is missing. |
 
-The [SwiftUI example](Sources/IgnavItineraries/IgnavItineraries.docc/ConnectionRow.md) renders the transfer with an explicit airport-change warning.
+The first leg takes 915 minutes including the transfer. The last takes 440. The trip total is 1,355 minutes (22 h 35 min). See how to [sort the results](Sources/IgnavItineraries/IgnavItineraries.docc/TravelTime.md), [show airport changes](Sources/IgnavItineraries/IgnavItineraries.docc/ConnectionRow.md) and [label a previous-day arrival](Sources/IgnavItineraries/IgnavItineraries.docc/LocalDates.md).
 
 ## Connect your backend
 

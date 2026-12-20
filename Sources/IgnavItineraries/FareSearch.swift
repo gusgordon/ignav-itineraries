@@ -24,6 +24,21 @@ public struct Itinerary: Decodable, Sendable {
   /// The cabin requested by the search, when supplied.
   public let cabinClass: String?
 
+  /// Scheduled minutes across all legs, including connections and excluding stays.
+  ///
+  /// Returns nil for an empty trip or if any leg lacks a usable duration.
+  public var travelMinutes: Int? {
+    guard !legs.isEmpty else { return nil }
+    var total = 0
+    for leg in legs {
+      guard let minutes = leg.durationMinutes, minutes > 0,
+        minutes <= Int.max - total
+      else { return nil }
+      total += minutes
+    }
+    return total
+  }
+
   private enum CodingKeys: String, CodingKey {
     case price, legs, outbound, inbound
     case ignavID = "ignav_id"

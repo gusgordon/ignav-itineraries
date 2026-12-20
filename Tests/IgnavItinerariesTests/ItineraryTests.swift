@@ -16,6 +16,7 @@ private func decode(_ json: String) throws -> FareSearch {
   let result = try decode(load("multi-city"))
   let trip = try #require(result.itineraries.first)
   #expect(trip.ignavID == "sample-offer")
+  #expect(trip.travelMinutes == 560 + 285 + 70 + 440)
   #expect(trip.price.displayAmount == Decimal(string: "1258.95"))
   #expect(trip.legs.map(\.connections.count) == [1, 0])
   let connection = try #require(trip.legs.first?.connections.first)
@@ -32,6 +33,7 @@ private func decode(_ json: String) throws -> FareSearch {
   let trip = try #require(decode(json).itineraries.first)
   #expect(trip.legs.compactMap { $0.segments.first?.departureAirport } == ["SFO", "JFK"])
   #expect(trip.legs.allSatisfy { $0.connections.isEmpty })
+  #expect(trip.travelMinutes == 305 + 370)
   #expect(trip.price.status == "unverified")
   #expect(trip.price.displayAmount == Decimal(string: "419.60"))
   let oneWay =
@@ -39,7 +41,16 @@ private func decode(_ json: String) throws -> FareSearch {
   let option = try #require(decode(oneWay).itineraries.first)
   #expect(option.legs.count == 1)
   #expect(option.ignavID == nil)
+  #expect(option.travelMinutes == nil)
   #expect(option.price.displayAmount == nil)
+}
+
+@Test(arguments: ["null", "0", "-1", String(Int.max)])
+func skipsTotalsWithAnInvalidOrMissingDuration(_ duration: String) throws {
+  let json = try load("multi-city").replacingOccurrences(
+    of: #""duration_minutes": 915"#, with: "\"duration_minutes\": \(duration)")
+  let trip = try #require(decode(json).itineraries.first)
+  #expect(trip.travelMinutes == nil)
 }
 
 @Test func emptyAndMalformedSearchesAreDifferent() throws {

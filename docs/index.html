@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to calculate flight duration across time zones | 623,037 U.S. schedules</title>
+  <meta name="description" content="Local clock subtraction missed the scheduled duration on 311,699 of 623,037 U.S. domestic flights in October 2026. Check a route or download the data.">
+  <link rel="canonical" href="https://gusgordon.github.io/ignav-itineraries/">
+  <meta property="og:title" content="Why a 56-minute flight can look 23 hours longer">
+  <meta property="og:description" content="Compare local clocks and scheduled flight durations on 5,840 U.S. routes. Includes the data, method and code.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gusgordon.github.io/ignav-itineraries/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231643b0'/%3E%3Cpath d='M9 20l7-4 4-7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="clocks.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Local clock differences and scheduled flight durations on U.S. domestic routes, October 2026",
+    "creator": {"@type": "Organization", "name": "Ignav", "url": "https://ignav.com/"},
+    "url": "https://gusgordon.github.io/ignav-itineraries/",
+    "datePublished": "2026-12-20",
+    "description": "Grouped counts of 623,037 U.S. reporting carrier schedules by direction and difference in minutes between a clock-only estimate and scheduled elapsed time. The file also lists counts excluding cancellations and diversions and one example schedule per group.",
+    "temporalCoverage": "2026-10-01/2026-10-31",
+    "spatialCoverage": "United States",
+    "license": "https://github.com/gusgordon/ignav-itineraries/blob/main/LICENSE",
+    "variableMeasured": ["Signed difference in minutes", "Scheduled flights", "Flights excluding cancellations and diversions"],
+    "isBasedOn": "https://www.transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_10.zip",
+    "measurementTechnique": "https://github.com/gusgordon/ignav-itineraries/tree/main/analysis",
+    "distribution": {
+      "@type": "DataDownload",
+      "contentUrl": "https://gusgordon.github.io/ignav-itineraries/clock-differences.csv",
+      "encodingFormat": "text/csv"
+    }
+  }
+  </script>
+  <script defer src="routes.js"></script>
+  <script defer src="clocks.js"></script>
+</head>
+<body>
+  <header>
+    <a class="name" href="https://ignav.com/"><span aria-hidden="true"></span>Ignav</a>
+    <nav aria-label="Study">
+      <a href="#routes">Routes</a>
+      <a href="#method">Method</a>
+      <a href="clock-differences.csv" download>CSV ↓</a>
+    </nav>
+  </header>
+  <main>
+    <section class="opening" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><i></i> U.S. schedules · October 2026</p>
+        <h1 id="title">How long is a flight from <em>08:05</em> to <em>08:01</em>?</h1>
+        <p class="lead">From Atlanta to Huntsville, it was scheduled for <strong>56 minutes.</strong> A flight app that adds a day when the arrival clock reads earlier would show 23 hours and 56 minutes.</p>
+      </div>
+      <figure class="pair">
+        <figcaption>October 1, 2026 <span>ATL → HSV</span></figcaption>
+        <div class="watches">
+          <div>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <use href="#dial"/>
+              <path class="hour" d="M60 60v-28" transform="rotate(242.5 60 60)"/>
+              <path class="minute" d="M60 60V18" transform="rotate(30 60 60)"/>
+              <circle cx="60" cy="60" r="3.8"/>
+            </svg>
+            <b>08:05</b>
+            Atlanta, GA<small>UTC−4</small>
+          </div>
+          <div class="track" aria-hidden="true"><span>56 min</span></div>
+          <div>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <use href="#dial"/>
+              <path class="hour" d="M60 60v-28" transform="rotate(240.5 60 60)"/>
+              <path class="minute" d="M60 60V18" transform="rotate(6 60 60)"/>
+              <circle cx="60" cy="60" r="3.8"/>
+            </svg>
+            <b>08:01</b>
+            Huntsville, AL<small>UTC−5</small>
+          </div>
+        </div>
+        <div class="universal"><b>12:05</b><span>56 min in UTC</span><b>13:01</b></div>
+      </figure>
+    </section>
+    <section class="split" aria-labelledby="measure">
+      <div>
+        <h2 id="measure">How often does the shortcut fail?</h2>
+        <p>We counted forward from departure to arrival on a 24-hour clock. Then we compared that estimate with each flight’s scheduled duration. The two disagreed on <strong>311,699 of 623,037 flights</strong> (50.03%).</p>
+      </div>
+      <figure class="breakdown">
+        <figcaption>Clock estimate vs. scheduled duration</figcaption>
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <ul class="key">
+          <li><span>Too short</span><b>155,360</b><span>24.94%</span></li>
+          <li><span>Matched</span><b>311,338</b><span>49.97%</span></li>
+          <li><span>Too long</span><b>156,339</b><span>25.09%</span></li>
+        </ul>
+      </figure>
+    </section>
+    <section class="findings" aria-label="Three findings">
+      <p><strong>197,575</strong>flights were off by exactly one hour. The estimate ran short 98,529 times and long 99,046 times.</p>
+      <p><strong>145</strong>had identical local departure and arrival clocks. All 145 were scheduled for an hour.</p>
+      <p><strong>484</strong>looked 23 hours too long. Atlanta to Birmingham accounted for 314 of them.</p>
+    </section>
+    <section id="routes" aria-labelledby="route-title">
+      <div class="route-top">
+        <div>
+          <p class="eyebrow">5,840 directions · 353 airports</p>
+          <h2 id="route-title">Check a route</h2>
+        </div>
+        <p>Select an origin and a destination served in October. Each row shows one difference, how often it occurred and an example schedule.</p>
+      </div>
+      <p id="no-js">The route picker uses JavaScript. You can also <a href="clock-differences.csv" download>download all 5,977 groups</a>.</p>
+      <div id="tool" hidden>
+        <div class="fields">
+          <label>From<select id="origin"></select></label>
+          <button id="swap" aria-label="Reverse route" title="Reverse route">⇄</button>
+          <label>To<select id="destination"></select></label>
+        </div>
+        <div class="examples">
+          <span>Try</span>
+          <button data-pair="ATL-HSV">ATL → HSV</button>
+          <button data-pair="ORD-LGA">ORD → LGA</button>
+          <button data-pair="HNL-ATL">HNL → ATL</button>
+          <button data-pair="BOS-IND">BOS → IND</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="summary"></h3>
+          <ol id="groups"></ol>
+        </div>
+        <p class="aside">Each example gives the local departure date and the two airport clocks. The count covers every schedule with that difference. <a id="permalink" href="#routes">Link to this route</a></p>
+      </div>
+    </section>
+    <section class="split guide" aria-labelledby="build">
+      <div>
+        <h2 id="build">How to calculate flight duration</h2>
+        <p>Use the scheduled elapsed minutes. If you have both dated UTC timestamps, subtract departure from arrival in UTC. Keep the airport clocks and local dates for display.</p>
+        <p>On 136 routes the size or direction of the error varied during the month. A single correction per route would miss those changes.</p>
+      </div>
+      <div class="guide-body">
+        <h3>Building a flight search app</h3>
+        <p>In the <a href="https://ignav.com/docs/response-format">Ignav flight response</a>, read <code>duration_minutes</code> on a segment for one flight or on a leg for a trip including transfers. Each leg already counts its connections.</p>
+        <p>For a <a href="https://ignav.com/docs/search">multi-city itinerary</a>, add the leg durations and leave out the days between them. Preserve both UTC timestamps for <a href="https://ignav.com/docs/solutions/flight-search-apps#calendar-export">calendar export</a>.</p>
+        <a class="action" href="https://github.com/gusgordon/ignav-itineraries">See the Swift code <span>↗</span></a>
+      </div>
+    </section>
+    <section class="split" id="method" aria-labelledby="method-title">
+      <div>
+        <h2 id="method-title">Data and method</h2>
+        <p>This analysis uses the U.S. Bureau of Transportation Statistics reporting carrier file for October 2026. It covers scheduled U.S. domestic flights in that file. Each observation gets equal weight.</p>
+        <p><a class="action" href="clock-differences.csv" download>Download CSV <span>↓</span></a><br>
+        <a href="https://github.com/gusgordon/ignav-itineraries/tree/main/analysis">Reproduce the analysis</a></p>
+      </div>
+      <div class="method-body">
+        <p>Convert <code>CRSDepTime</code> and <code>CRSArrTime</code> to minutes after midnight. Subtract departure from arrival, adding 1,440 if negative. Subtract <code>CRSElapsedTime</code> from the result for the signed difference. A negative value means the estimate was too short.</p>
+        <p>The comparison concerns scheduled duration. Actual delays and time in the air are separate measures. Excluding 2,985 cancellations and 1,178 diversions leaves <strong>309,763 of 618,874</strong> with a difference (50.05%).</p>
+        <p>Six records had differences other than whole hours. We kept them. This calculation measures agreement with the file and cannot identify the cause of every mismatch.</p>
+        <p class="sources"><a href="https://www.transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_10.zip">Original ZIP</a> · <a href="https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ">Field definitions</a> · <a href="https://www.transtats.bts.gov/HomeDrillChart_Month.asp?URL_SelectYear=2026&amp;URL_SelectMonth=10&amp;URL_Time=1">Monthly totals</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><span>Ignav · December 20, 2026</span><a href="https://gusgordon.github.io/layover-budget/arrival-delays/">Related study on arrival delays →</a></footer>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="dial">
+        <circle cx="60" cy="60" r="56" fill="#fff" stroke="#c5d6f5" stroke-width="1.2"/>
+        <circle cx="60" cy="60" r="49" stroke="#8196be" stroke-dasharray="1 4.1313" stroke-width="3" fill="none"/>
+        <circle cx="60" cy="60" r="47" stroke="#174493" stroke-dasharray="2 22.6091" transform="rotate(-1.22 60 60)" stroke-width="7" fill="none"/>
+      </g>
+    </defs>
+  </svg>
+</body>
+</html>
