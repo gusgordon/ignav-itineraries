@@ -1,0 +1,82 @@
+{
+  "legs": [
+    {
+      "origin": "SEA",
+      "destination": "CDG",
+      "departure_date": "2027-11-06"
+    },
+    {
+      "origin": "HND",
+      "destination": "HNL",
+      "departure_date": "2027-11-15"
+    }
+  ],
+  "observed_at": "2026-12-20T11:30:00Z",
+  "itineraries": [
+    {
+      "price": {
+        "amount": 1258.95,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "legs": [
+        {
+          "segments": [
+            {
+              "marketing_carrier_code": "ZZ",
+              "flight_number": "007",
+              "operating_carrier_name": null,
+              "departure_airport": "SEA",
+              "departure_time_local": "2027-11-06T17:00:00",
+              "departure_timezone": "America/Los_Angeles",
+              "departure_time_utc": "2027-11-07T00:00:00Z",
+              "arrival_airport": "LHR",
+              "arrival_time_local": "2027-11-07T09:20:00",
+              "arrival_timezone": "Europe/London",
+              "arrival_time_utc": "2027-11-07T09:20:00Z",
+              "duration_minutes": 560,
+              "aircraft": null
+            },
+            {
+              "marketing_carrier_code": "ZZ",
+              "flight_number": "012",
+              "operating_carrier_name": null,
+              "departure_airport": "LGW",
+              "departure_time_local": "2027-11-07T14:05:00",
+              "departure_timezone": "Europe/London",
+              "departure_time_utc": "2027-11-07T14:05:00Z",
+              "arrival_airport": "CDG",
+              "arrival_time_local": "2027-11-07T16:15:00",
+              "arrival_timezone": "Europe/Paris",
+              "arrival_time_utc": "2027-11-07T15:15:00Z",
+              "duration_minutes": 70,
+              "aircraft": null
+            }
+          ],
+          "duration_minutes": 915
+        },
+        {
+          "segments": [
+            {
+              "marketing_carrier_code": "ZZ",
+              "flight_number": "432",
+              "operating_carrier_name": null,
+              "departure_airport": "HND",
+              "departure_time_local": "2027-11-15T00:15:00",
+              "departure_timezone": "Asia/Tokyo",
+              "departure_time_utc": "2027-11-14T15:15:00Z",
+              "arrival_airport": "HNL",
+              "arrival_time_local": "2027-11-14T12:35:00",
+              "arrival_timezone": "Pacific/Honolulu",
+              "arrival_time_utc": "2027-11-14T22:35:00Z",
+              "duration_minutes": 440,
+              "aircraft": null
+            }
+          ]
+        }
+      ],
+      "cabin_class": "economy",
+      "ignav_id": "sample-offer"
+    }
+  ]
+}
